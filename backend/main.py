@@ -19,7 +19,7 @@ load_dotenv()
 
 TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
 
-def send_telegram_message(telegram_id, text):
+def send_telegram_message(telegram_id, text, buttons=None):
     if not TELEGRAM_BOT_TOKEN:
         return False
 
