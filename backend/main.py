@@ -460,7 +460,7 @@ def telegram_webhook(
     chat_id = chat.get("id")
     text = message.get("text", "")
 
-      if chat_id and chat.get("type") == "private":
+    if chat_id and chat.get("type") == "private":
 
         if text.split()[:1] == ["/start"]:
             send_telegram_message(
