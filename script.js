@@ -110,3 +110,34 @@ document.getElementById("back-home").addEventListener("click", function () {
         behavior: "smooth"
     });
 });
+
+// Обратный отсчёт до Нового года 2027
+
+function updateNewYearCountdown() {
+    const newYear = new Date(
+        "2027-01-01T00:00:00+03:00"
+    ).getTime();
+
+    const now = Date.now();
+    const distance = Math.max(0, newYear - now);
+
+    const days = Math.floor(distance / 86400000);
+    const hours = Math.floor(distance / 3600000) % 24;
+    const minutes = Math.floor(distance / 60000) % 60;
+    const seconds = Math.floor(distance / 1000) % 60;
+
+    document.getElementById("days").textContent =
+        String(days).padStart(2, "0");
+
+    document.getElementById("hours").textContent =
+        String(hours).padStart(2, "0");
+
+    document.getElementById("minutes").textContent =
+        String(minutes).padStart(2, "0");
+
+    document.getElementById("seconds").textContent =
+        String(seconds).padStart(2, "0");
+}
+
+updateNewYearCountdown();
+setInterval(updateNewYearCountdown, 1000);
