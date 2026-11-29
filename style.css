@@ -455,3 +455,14 @@ footer {
     margin-top: 20px;
     font-size: 14px;
 }
+
+/* Ограничиваем область анимации */
+.hero {
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
