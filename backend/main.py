@@ -33,7 +33,8 @@ def send_telegram_message(telegram_id, text, buttons=None):
             url,
             json={
                 "chat_id": telegram_id,
-                "text": text
+                "text": text,
+                **({"reply_markup":buttons} if buttons else {})
             },
             timeout=10
         )
