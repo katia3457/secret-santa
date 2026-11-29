@@ -406,3 +406,52 @@ footer {
         transform: translateY(0);
     }
 }
+
+/* Новогодний обратный отсёт */
+
+.countdown {
+    background: #183d30;
+    color: white;
+    padding: 20px 12px;
+    border-radius: 20px;
+    text-align: center;
+    margin: 0 auto 30px;
+    max-width: 500px;
+    box-sizing: border-box;
+}
+
+.countdown h2 {
+    color: white;
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+.countdown-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.countdown-grid div {
+    background: white;
+    border-radius: 12px;
+    padding: 12px 4px;
+}
+
+.countdown-grid span {
+    display: block;
+    font-size: 28px;
+    font-weight: bold;
+    color: #a32232;
+}
+
+.countdown-grid small {
+    font-size: 11px;
+    color: #183d30;
+}
+
+.countdown p {
+    color: white;
+    margin-top: 20px;
+    font-size: 14px;
+}
