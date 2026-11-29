@@ -564,6 +564,67 @@ def telegram_webhook(
                     "Не удалось загрузить профиль."
                 )
 
+        elif text.split()[:1] == ["/result"] or "результаты жереб" in text.lower():
+            try:
+                users = supabase.table("participants") \
+                    .select("telegram_username") \
+                    .eq("telegram_id", str(chat_id)) \
+                    .limit(2) \
+                    .execute()
+
+                if len(users.data) != 1:
+                    send_telegram_message(
+                        chat_id,
+                        "Сначала зарегистрируйся в игре!"
+                    )
+                    return {"ok": True}
+
+                username = users.data[0]["telegram_username"]
+
+                result = supabase.table("assignments") \
+                    .select("receiver_telegram_username") \
+                    .eq("giver_telegram_username", username.strip()) \
+                    .limit(2) \
+                    .execute()
+
+                if len(result.data) != 1:
+                    send_telegram_message(
+                        chat_id,
+                        "🎄 Результат пока недоступен."
+                    )
+                    return {"ok": True}
+
+                receiver = result.data[0]["receiver_telegram_username"]
+
+                recipient = supabase.table("participants") \
+                    .select("name, wishes") \
+                    .eq("telegram_username", receiver) \
+                    .limit(2) \
+                    .execute()
+
+                if len(recipient.data) == 1:
+                    person = recipient.data[0]
+
+                    send_telegram_message(
+                        chat_id,
+                        "🎅 Результаты жеребьёвки\n\n"
+                        f"🎁 Твой получатель: {person['name']}\n\n"
+                        f"📝 Пожелания: {person.get('wishes') or 'Не указаны'}\n\n"
+                        "💰 Бюджет: до 1000 ₽\n"
+                        "🤫 Сохраняй тайну!"
+                    )
+                else:
+                    send_telegram_message(
+                        chat_id,
+                        "Получатель не найден."
+                    )
+
+            except Exception:
+                send_telegram_message(
+                    chat_id,
+                    "Не удалось загрузить результат."
+                )
+                
     return {"ok": True}
               
                
