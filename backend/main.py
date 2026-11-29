@@ -485,6 +485,28 @@ def telegram_webhook(
                 "✨ Главное — новогоднее настроение!"
             )
 
+        elif text.split()[:1] == ["/register"]:
+            send_telegram_message(
+                chat_id,
+                "🎁 Хочешь стать Тайным Сантой?\n\n"
+                "Заполни форму регистрации "
+                "и оставь свои пожелания!\n\n"
+                "👇 Открыть регистрацию:\n"
+                "https://t.me/TheNewYearIsNear_bot/SecretSanta"
+            )
+
+        elif text.split()[:1] == ["/help"]:
+            send_telegram_message(
+                chat_id,
+                "❄️ Помощь и команды бота\n\n"
+                "/start — Главное меню\n"
+                "/register — Регистрация\n"
+                "/rules — Правила игры\n"
+                "/help — Помощь\n\n"
+                "Если возникли проблемы, "
+                "обратись к организатору игры."
+            )
+            
     return {"ok": True}
 
 @app.post("/admin/setup-webhook")
