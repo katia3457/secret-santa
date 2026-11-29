@@ -293,7 +293,7 @@ def draw_secret_santa(
 ):
     # Получаем участников
     response = supabase.table("participants") \
-        .select("name, telegram_username") \
+        .select("name, telegram_username, telegram_id, wishes") \
         .execute()
 
     participants = response.data
@@ -353,7 +353,29 @@ def draw_secret_santa(
     # Сохраняем результаты
     supabase.table("assignments").insert(
         assignments
-    ).execute()
+    ).execute() 
+
+    # Отправляем результаты участникам
+    for giver, receiver in zip(usernames, receivers):
+        santa = next(
+            p for p in participants
+            if p["telegram_username"].strip() == giver
+        )
+
+        recipient = next(
+            p for p in participants
+            if p["telegram_username"].strip() == receiver
+        )
+
+        if santa.get("telegram_id"):
+            send_telegram_message(
+                santa["telegram_id"],
+                "🎅 Жеребьёвка завершена!\n\n"
+                f"🎁 Твой получатель: {recipient['name']}\n"
+                f"🎄 Пожелания: {recipient.get('wishes') or 'Не указаны'}\n\n"
+                "💰 Бюджет: до 1000 ₽\n"
+                "🤫 Сохраняй свою личность в секрете!"
+            )
 
     return {
         "success": True,
