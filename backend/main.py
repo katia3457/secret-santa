@@ -460,7 +460,8 @@ def telegram_webhook(
     chat_id = chat.get("id")
     text = message.get("text", "")
 
-    if chat_id and chat.get("type") == "private":
+      if chat_id and chat.get("type") == "private":
+
         if text.split()[:1] == ["/start"]:
             send_telegram_message(
                 chat_id,
@@ -472,9 +473,8 @@ def telegram_webhook(
                 "🎅 Открыть игру:\n"
                 "https://t.me/TheNewYearIsNear_bot/SecretSanta"
             )
-        
-        
-       elif text == "📜 Правила игры" or text.split()[:1] == ["/rules"]:
+
+        elif text == "📜 Правила игры" or text.split()[:1] == ["/rules"]:
             send_telegram_message(
                 chat_id,
                 "📜 Правила игры «Тайный Санта»\n\n"
@@ -487,7 +487,7 @@ def telegram_webhook(
                 "✨ Главное — новогоднее настроение!"
             )
 
-       elif text == "🎁 Зарегистрироваться" or text.split()[:1] == ["/register"]:
+        elif text == "🎁 Зарегистрироваться" or text.split()[:1] == ["/register"]:
             send_telegram_message(
                 chat_id,
                 "🎁 Хочешь стать Тайным Сантой?\n\n"
@@ -497,7 +497,7 @@ def telegram_webhook(
                 "https://t.me/TheNewYearIsNear_bot/SecretSanta"
             )
 
-       elif text == "❄️ Помощь" or text.split()[:1] == ["/help"]:
+        elif text == "❄️ Помощь" or text.split()[:1] == ["/help"]:
             send_telegram_message(
                 chat_id,
                 "❄️ Помощь и команды бота\n\n"
@@ -510,7 +510,7 @@ def telegram_webhook(
                 "обратись к организатору игры."
             )
 
-       elif text.split()[:1] == ["/profile"]:
+        elif text.split()[:1] == ["/profile"]:
             try:
                 response = supabase.table("participants") \
                     .select("name, wishes") \
@@ -528,7 +528,7 @@ def telegram_webhook(
                         f"🎁 Пожелания: {participant.get('wishes') or 'Не указаны'}\n\n"
                         "✅ Ты зарегистрирован!"
                     )
-               else:
+                else:
                     send_telegram_message(
                         chat_id,
                         "❌ Ты ещё не зарегистрирован.\n"
@@ -540,8 +540,12 @@ def telegram_webhook(
                     chat_id,
                     "Не удалось загрузить профиль."
                 )
-            
+
     return {"ok": True}
+              
+               
+               
+   }
 
 @app.post("/admin/setup-webhook")
 def setup_webhook(
