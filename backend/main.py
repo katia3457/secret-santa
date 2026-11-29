@@ -544,8 +544,7 @@ def telegram_webhook(
     return {"ok": True}
               
                
-               
-   }
+                
 
 @app.post("/admin/setup-webhook")
 def setup_webhook(
