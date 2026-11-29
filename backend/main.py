@@ -503,10 +503,42 @@ def telegram_webhook(
                 "/start — Главное меню\n"
                 "/register — Регистрация\n"
                 "/rules — Правила игры\n"
+                "/profile — Личный кабинет\n"
                 "/help — Помощь\n\n"
                 "Если возникли проблемы, "
                 "обратись к организатору игры."
             )
+
+        elif text.split()[:1] == ["/profile"]:
+            try:
+                response = supabase.table("participants") \
+                    .select("name, wishes") \
+                    .eq("telegram_id", str(chat_id)) \
+                    .limit(1) \
+                    .execute()
+
+                if response.data:
+                    participant = response.data[0]
+
+                    send_telegram_message(
+                        chat_id,
+                        "👤 Личный кабинет\n\n"
+                        f"Имя: {participant['name']}\n\n"
+                        f"🎁 Пожелания: {participant.get('wishes') or 'Не указаны'}\n\n"
+                        "✅ Ты зарегистрирован!"
+                    )
+               else:
+                    send_telegram_message(
+                        chat_id,
+                        "❌ Ты ещё не зарегистрирован.\n"
+                        "Используй команду /register"
+                    )
+
+            except Exception:
+                send_telegram_message(
+                    chat_id,
+                    "Не удалось загрузить профиль."
+                )
             
     return {"ok": True}
 
