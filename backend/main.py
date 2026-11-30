@@ -666,13 +666,13 @@ def get_draw_results(
         "results": response.data
   }
 
-@app.get("/admin/visits")
+app.get("/admin/visits")
 def get_site_visits(
     admin: bool = Depends(verify_admin)
 ):
     response = supabase.table("site_visits") \
-        .select("created_at", count="exact") \
-        .order("created_at", desc=True) \
+        .select("visited_at", count="exact") \
+        .order("visited_at", desc=True) \
         .limit(100) \
         .execute()
 
