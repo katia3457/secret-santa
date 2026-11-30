@@ -48,6 +48,7 @@ document.getElementById("logout-button").addEventListener("click", () => {
 
 async function loadDashboard() {
     try {
+        await loadVisits();
         const settingsResponse = await fetch(
             `${API_URL}/admin/settings`,
             {
@@ -249,3 +250,50 @@ document.getElementById("close-registration")
             resultsBlock.textContent = error.message;
         }
     }); 
+
+    async function loadVisits() {
+    const count = document.getElementById("visits-count");
+    const list = document.getElementById("visits-list");
+
+    try {
+        const response = await fetch(
+            `${API_URL}/admin/visits`,
+            {
+                headers: {
+                    "Authorization": adminAuth
+                }
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error("Ошибка загрузки статистики");
+        }
+
+        const data = await response.json();
+
+        count.textContent = data.total;
+        list.innerHTML = "";
+
+        data.visits.forEach(visit => {
+            const date = new Date(visit.visited_at);
+
+            const time = date.toLocaleString("ru-RU", {
+                timeZone: "Europe/Moscow"
+            });
+
+            const item = document.createElement("p");
+            item.textContent = "🕒 " + time + " (МСК)";
+
+            list.appendChild(item);
+        });
+
+        if (data.visits.length === 0) {
+            list.textContent = "Посещений пока нет";
+        }
+
+    } catch (error) {
+        count.textContent = "—";
+        list.textContent = "Не удалось загрузить статистику";
+        console.error(error);
+    }
+}
