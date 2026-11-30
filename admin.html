@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Панель администратора</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+    <header>
+        <h1>🎄 Тайный Санта</h1>
+        <p>Панель администратора</p>
+    </header>
+
+    <main>
+
+        <section id="login-section">
+            <h2>🔐 Вход администратора</h2>
+
+            <form id="login-form">
+                <input
+                    type="password"
+                    id="admin-password"
+                    placeholder="Введите пароль"
+                    required
+                >
+
+                <button type="submit">
+                    Войти
+                </button>
+            </form>
+
+            <p id="login-message"></p>
+        </section>
+
+        <section id="admin-panel" hidden>
+
+            <h2>Управление игрой</h2>
+
+            <div class="statistics">
+                <div class="card">
+                    <h3>Участники</h3>
+                    <p id="participants-count">—</p>
+                </div>
+
+                <div class="card">
+                    <h3>Бюджет подарка</h3>
+                    <p id="gift-budget">—</p>
+                </div>
+
+                <div class="card">
+                    <h3>Посещения сайта</h3>
+                    <p id="visits-count">—</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Регистрация</h3>
+
+                <p id="registration-status">
+                    Загрузка...
+                </p>
+
+                <button id="open-registration">
+                    Открыть регистрацию
+                </button>
+
+                <button id="close-registration">
+                    Закрыть регистрацию
+                </button>
+            </div>
+
+            <div class="card">
+                <h3>🎁 Жеребьёвка</h3>
+
+                <button id="draw-button">
+                    Провести жеребьёвку
+                </button>
+
+                <button id="results-button">
+                    Результаты жеребьёвки
+                </button>
+
+                <div id="draw-results"></div>
+            </div>
+
+            <div class="card">
+                <h3>👥 Список участников</h3>
+                <div id="participants-list"></div>
+            </div>
+
+            <div class="card">
+                <h3>📊 История посещений</h3>
+                <div id="visits-list"></div>
+            </div>
+
+            <button id="reset-button">
+                Сбросить игру
+            </button>
+
+            <button id="logout-button">
+                Выйти из аккаунта
+            </button>
+
+        </section>
+
+    </main>
+
+    <script src="admin.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,147 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: #f5f0e6;
+    color: #243b2e;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+header {
+    background: #234b38;
+    color: #f5f0e6;
+    padding: 30px 15px;
+    text-align: center;
+    border-bottom: 4px solid #d9c18a;
+}
+
+header h1 {
+    margin-bottom: 10px;
+}
+
+main {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 15px;
+}
+
+h2 {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+h3 {
+    margin-bottom: 15px;
+}
+
+#login-section {
+    max-width: 400px;
+    margin: 40px auto;
+    padding: 30px;
+    background: white;
+    border: 2px solid #d9c18a;
+    border-radius: 20px;
+    text-align: center;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 15px;
+    border: 1px solid #d9c18a;
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+button {
+    background: #234b38;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 20px;
+    margin: 5px 0;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #35654d;
+}
+
+.statistics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.statistics p {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.card {
+    background: white;
+    border: 1px solid #d9c18a;
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 12px #0000000a;
+}
+
+#registration-status {
+    margin-bottom: 15px;
+}
+
+#close-registration,
+#reset-button {
+    background: #963c3c;
+}
+
+#logout-button {
+    background: #6b6b6b;
+}
+
+#login-message {
+    margin-top: 15px;
+    color: #963c3c;
+}
+
+@media (max-width: 600px) {
+    .statistics {
+        grid-template-columns: 1fr;
+    }
+
+    button {
+        width: 100%;
+    }
+
+    main {
+        margin: 15px auto;
+    }
+} 
+
+.participant-card {
+    background: #f5f0e6;
+    border: 1px solid #d9c18a;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.participant-card h4 {
+    color: #234b38;
+    margin-bottom: 10px;
+}
+
+.participant-card p {
+    margin-bottom: 6px;
+    font-size: 14px;
+}

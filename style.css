@@ -347,8 +347,8 @@ footer {
 .ornament-5 { top: 88%; left: 18%; width: 24px; height: 24px; }
 
 @keyframes ornament-swing {
-    (rotate: -8deg; )
-    to (rotate: 8deg; )
+   from {rotate: -8deg; }
+    to {rotate: 8deg; }
 }
 
 .success-card {

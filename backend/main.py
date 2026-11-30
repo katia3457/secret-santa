@@ -651,3 +651,17 @@ def setup_webhook(
     )
 
     return response.json()
+
+    @app.get("/admin/results")
+def get_draw_results(
+    admin: bool = Depends(verify_admin)
+):
+    response = supabase.table("assignments") \
+        .select(
+            "giver_telegram_username, receiver_telegram_username"
+        ) \
+        .execute()
+
+    return {
+        "results": response.data
+    }
