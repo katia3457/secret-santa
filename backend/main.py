@@ -666,7 +666,7 @@ def get_draw_results(
         "results": response.data
   }
 
-app.get("/admin/visits")
+@app.get("/admin/visits")
 def get_site_visits(
     admin: bool = Depends(verify_admin)
 ):
