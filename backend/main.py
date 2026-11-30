@@ -711,8 +711,8 @@ def reset_game(
 
     supabase.table("participants") \
         .delete() \
-        .not_.is_("id", "null") \
-        .execute()
+        .not_.is_("name", "null") \
+        .execute()   
 
     supabase.table("game_settings") \
         .update({"registration_open": True}) \
