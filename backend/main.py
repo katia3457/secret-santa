@@ -652,7 +652,7 @@ def setup_webhook(
 
     return response.json()
 
-    @app.get("/admin/results")
+@app.get("/admin/results")
 def get_draw_results(
     admin: bool = Depends(verify_admin)
 ):
