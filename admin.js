@@ -297,3 +297,51 @@ document.getElementById("close-registration")
         console.error(error);
     }
 }
+
+document.getElementById("reset-button")
+    .addEventListener("click", async function () {
+
+    const confirmed = confirm(
+        "Удалить всех участников и результаты жеребьёвки?"
+    );
+
+    if (!confirmed) return;
+
+    const answer = prompt(
+        "Для подтверждения напиши СБРОС"
+    );
+
+    if (answer !== "СБРОС") {
+        alert("Сброс отменён");
+        return;
+    }
+
+    this.disabled = true;
+
+    try {
+        const response = await fetch(
+            `${API_URL}/admin/reset?confirm_reset=true`,
+            {
+                method: "POST",
+                headers: {
+                    "Authorization": adminAuth
+                }
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error("Ошибка сброса игры");
+        }
+
+        document.getElementById("draw-results")
+            .textContent = "";
+
+        alert("Игра успешно сброшена!");
+        await loadDashboard();
+
+    } catch (error) {
+        alert(error.message);
+    } finally {
+        this.disabled = false;
+    }
+});

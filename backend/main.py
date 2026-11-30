@@ -233,6 +233,18 @@ def register_participant(participant: Participant):
                 detail="Регистрация сейчас закрыта!"
             )
 
+        existing = supabase.table("participants") \
+            .select("telegram_id") \
+            .eq("telegram_id", telegram_id) \
+            .limit(1) \
+            .execute()
+
+        if existing.data:
+            raise HTTPException(
+                status_code=409,
+                detail="Ты уже зарегистрирован в игре!"
+            )
+        
         supabase.table("participants").insert({
             "name": name,
             "telegram_id": telegram_id,
@@ -679,4 +691,35 @@ def get_site_visits(
     return {
         "total": response.count,
         "visits": response.data
+    }
+
+@app.post("/admin/reset")
+def reset_game(
+    confirm_reset: bool = False,
+    admin: bool = Depends(verify_admin)
+):
+    if not confirm_reset:
+        raise HTTPException(
+            status_code=400,
+            detail="Необходимо подтвердить сброс игры"
+        )
+
+    supabase.table("assignments") \
+        .delete() \
+        .not_.is_("id", "null") \
+        .execute()
+
+    supabase.table("participants") \
+        .delete() \
+        .not_.is_("id", "null") \
+        .execute()
+
+    supabase.table("game_settings") \
+        .update({"registration_open": True}) \
+        .eq("id", 1) \
+        .execute()
+
+    return {
+        "success": True,
+        "message": "Игра успешно сброшена!"
     }
