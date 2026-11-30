@@ -664,4 +664,19 @@ def get_draw_results(
 
     return {
         "results": response.data
+  }
+
+@app.get("/admin/visits")
+def get_site_visits(
+    admin: bool = Depends(verify_admin)
+):
+    response = supabase.table("site_visits") \
+        .select("created_at", count="exact") \
+        .order("created_at", desc=True) \
+        .limit(100) \
+        .execute()
+
+    return {
+        "total": response.count,
+        "visits": response.data
     }
