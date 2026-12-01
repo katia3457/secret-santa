@@ -93,51 +93,32 @@ fetch("https://secret-santa-backend-6iqc.onrender.com/visit", {
 });
 
 // Подключение Telegram Mini App
-if (window.Telegram && window.Telegram.WebApp) {
-    const tg = window.Telegram.WebApp;
+try {
+    const tg = window.Telegram?.WebApp;
 
-    tg.ready();
-    tg.expand();
+    if (tg) {
+        tg.ready();
+        tg.expand();
 
-    console.log("Telegram Mini App подключён!");
-} else {
-    console.log("Сайт открыт вне Telegram");
+        console.log("Telegram Mini App подключён!");
+        console.log("Платформа:", tg.platform);
+        console.log("Версия:", tg.version);
+        console.log("Данные Telegram получены:", Boolean(tg.initData));
+    } else {
+        console.log("Telegram WebApp недоступен");
+    }
+} catch (error) {
+    console.error("Ошибка подключения Telegram:", error);
 }
 
-document.getElementById("back-home").addEventListener("click", function () {
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
+const backHome = document.getElementById("back-home");
+
+if (backHome) {
+    backHome.addEventListener("click", function () {
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
     });
-});
-
-// Обратный отсчёт до Нового года 2027
-
-function updateNewYearCountdown() {
-    const newYear = new Date(
-        "2027-01-01T00:00:00+03:00"
-    ).getTime();
-
-    const now = Date.now();
-    const distance = Math.max(0, newYear - now);
-
-    const days = Math.floor(distance / 86400000);
-    const hours = Math.floor(distance / 3600000) % 24;
-    const minutes = Math.floor(distance / 60000) % 60;
-    const seconds = Math.floor(distance / 1000) % 60;
-
-    document.getElementById("days").textContent =
-        String(days).padStart(2, "0");
-
-    document.getElementById("hours").textContent =
-        String(hours).padStart(2, "0");
-
-    document.getElementById("minutes").textContent =
-        String(minutes).padStart(2, "0");
-
-    document.getElementById("seconds").textContent =
-        String(seconds).padStart(2, "0");
 }
 
-updateNewYearCountdown();
-setInterval(updateNewYearCountdown, 1000);
