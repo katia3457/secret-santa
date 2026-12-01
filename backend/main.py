@@ -147,6 +147,11 @@ class Participant(BaseModel):
     wishes: str = Field(default="", max_length=500)
     initData: str = Field(default="", max_length=5000)
 
+class ManualParticipant(BaseModel):
+    name: str = Field(min_length=2, max_length=50)
+    telegram: str = Field(min_length=1, max_length=40)
+    telegram_id: str = Field(pattern=r"^[1-9][0-9]{0,15}$")
+    wishes: str = Field(default="", max_length=500)
 
 @app.get("/")
 def home():
@@ -299,7 +304,70 @@ def register_participant(participant: Participant):
             detail="Не удалось сохранить регистрацию"
         )
 
-        
+@app.post("/admin/add-participant")
+def add_participant(
+    participant: ManualParticipant,
+    admin: bool = Depends(verify_admin)
+):
+    name = participant.name.strip()
+    telegram_id = participant.telegram_id.strip()
+    telegram = "@" + participant.telegram.strip().lstrip("@")
+    wishes = participant.wishes.strip()
+
+    if not name or telegram == "@":
+        raise HTTPException(
+            status_code=400,
+            detail="Заполни имя и Telegram"
+        )
+
+    existing = supabase.table("participants") \
+        .select("telegram_id") \
+        .eq("telegram_id", telegram_id) \
+        .limit(1) \
+        .execute()
+
+    if existing.data:
+        raise HTTPException(
+            status_code=409,
+            detail="Этот участник уже зарегистрирован!"
+        )
+
+    assignments = supabase.table("assignments") \
+        .select("id") \
+        .limit(1) \
+        .execute()
+
+    if assignments.data:
+        raise HTTPException(
+            status_code=409,
+            detail="Жеребьёвка уже проведена!"
+        )
+
+    try:
+        supabase.table("participants").insert({
+            "name": name,
+            "telegram_id": telegram_id,
+            "telegram_username": telegram,
+            "wishes": wishes
+        }).execute()
+
+    except Exception as error:
+        if "23505" in str(error):
+            raise HTTPException(
+                status_code=409,
+                detail="Участник с такими данными уже существует"
+            )
+
+        raise HTTPException(
+            status_code=500,
+            detail="Не удалось добавить участника"
+        )
+
+    return {
+        "success": True,
+        "message": "Участник успешно добавлен!"
+    }
+
 @app.get("/admin/participants")
 def get_all_participants(
     admin: bool = Depends(verify_admin)

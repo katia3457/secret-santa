@@ -85,6 +85,37 @@
                 <div id="draw-results"></div>
             </div>
 
+        <div class="card">
+            <h3>➕ Добавить участника</h3>
+
+            <form id="add-participant-form">
+
+                <label>Имя участника</label>
+                <input type="text" id="manual-name"
+                       placeholder="Анна" required>
+
+                <label>Telegram username</label>
+                <input type="text" id="manual-telegram"
+                       placeholder="@username" required>
+
+                <label>Telegram ID</label>
+                <input type="text" id="manual-telegram-id"
+                       placeholder="Числовой ID"
+                       inputmode="numeric"
+                       pattern="[0-9]+" required>
+
+                <label>Пожелания к подарку</label>
+                <textarea id="manual-wishes"
+                          placeholder="Пожелания участника">
+                </textarea>
+
+                <button type="submit">
+                    Добавить участника
+                </button>
+
+            </form>
+        </div>
+
             <div class="card">
                 <h3>👥 Список участников</h3>
                 <div id="participants-list"></div>

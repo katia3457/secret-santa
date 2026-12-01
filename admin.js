@@ -345,3 +345,52 @@ document.getElementById("reset-button")
         this.disabled = false;
     }
 });
+
+document.getElementById("add-participant-form")
+    .addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        const name = document.getElementById("manual-name").value.trim();
+        const telegram = document.getElementById("manual-telegram").value.trim();
+        const telegram_id = document.getElementById("manual-telegram-id").value.trim();
+        const wishes = document.getElementById("manual-wishes").value.trim();
+
+        const button = this.querySelector("button");
+        button.disabled = true;
+
+        try {
+            const response = await fetch(
+                `${API_URL}/admin/add-participant`,
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": adminAuth
+                    },
+                    body: JSON.stringify({
+                        name,
+                        telegram,
+                        telegram_id,
+                        wishes
+                    })
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    data.detail || "Ошибка добавления"
+                );
+            }
+
+            alert("Участник успешно добавлен!");
+            this.reset();
+            await loadDashboard();
+
+        } catch (error) {
+            alert(error.message);
+        } finally {
+            button.disabled = false;
+        }
+    });
