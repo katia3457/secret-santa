@@ -559,6 +559,13 @@ def telegram_webhook(
                 "обратись к организатору игры."
             )
 
+        elif text.split()[:1] == ["/myid"]:
+            send_telegram_message(
+                chat_id,
+                f"Твой Telegram ID: {chat_id}\n\n"
+                "Передай его организатору для ручной регистрации."
+            )
+
         elif text.split()[:1] == ["/profile"]:
             try:
                 response = supabase.table("participants") \
