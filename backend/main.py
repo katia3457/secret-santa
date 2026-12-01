@@ -219,7 +219,15 @@ def register_participant(participant: Participant):
     # Проверяем подлинность данных Telegram
     user = verify_telegram_data(init_data)
     telegram_id = str(user["id"])
+    telegram = user.get("username") or ""
 
+    if not telegram:
+        raise HTTPException(
+            status_code=400,
+            detail="Установи username в настройках Telegram"
+        )
+
+    telegram = "@" + telegram
     try:
         settings = supabase.table("game_settings") \
             .select("registration_open") \
@@ -270,14 +278,20 @@ def register_participant(participant: Participant):
 
     except HTTPException:
         raise
-
     except Exception as error:
         error_text = str(error)
 
         if "23505" in error_text:
+            if "participants_pkey" in error_text:
+                message = "Этот аккаунт уже зарегистрирован!"
+            elif "participants_telegram_username_unique" in error_text:
+                message = "Этот Telegram username уже используется!"
+            else:
+                message = "Конфликт данных регистрации!"
+
             raise HTTPException(
                 status_code=409,
-                detail="Этот Telegram уже зарегистрирован!"
+                detail=message
             )
 
         raise HTTPException(
